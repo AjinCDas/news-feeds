@@ -1,0 +1,15 @@
+.git
+.gitignore
+.github
+
+Dockerfile
+.dockerignore
+
+vendor/
+node_modules/
+
+web/sites/default/files/*
+web/sites/default/private/*
+
+*.log
+.DS_Store

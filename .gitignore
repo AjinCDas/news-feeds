@@ -1,0 +1,7 @@
+app/web/core
+app/vendor
+app/web/sites/default/files
+app/web/sites/default/settings.php
+.DS_Store
+.env
+.ddev/*
