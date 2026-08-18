@@ -1,0 +1,20 @@
+uuid: 896be766-17de-4e2d-9fb2-381d59d180ff
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - apex_news
+id: apex_news_messages
+theme: apex_news
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

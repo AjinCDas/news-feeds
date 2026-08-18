@@ -1,0 +1,9 @@
+uuid: 34023b09-7a4e-44fa-85e7-6673f9296ea6
+langcode: en
+status: true
+dependencies: {  }
+name: Category
+vid: category
+description: 'News content categories (Technology, Regional, etc.)'
+weight: 0
+new_revision: false

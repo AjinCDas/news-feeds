@@ -1,0 +1,11 @@
+uuid: ad18a6c3-5089-4c55-be48-16978a447165
+langcode: en
+status: true
+dependencies: {  }
+name: 'News Article'
+type: news
+description: 'A single news article with title, image, date, description, and category.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

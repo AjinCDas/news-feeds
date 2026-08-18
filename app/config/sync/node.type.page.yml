@@ -1,0 +1,11 @@
+uuid: 68decae2-0c70-48d3-b30e-4d5710ba9c7b
+langcode: en
+status: true
+dependencies: {  }
+name: 'Basic Page'
+type: page
+description: 'Static basic pages like About Us, Contact, Careers.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

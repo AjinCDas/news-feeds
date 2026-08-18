@@ -1,0 +1,20 @@
+uuid: b4737c46-a2af-4e32-9881-e8f9b9377a04
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - apex_news
+id: apex_news_content
+theme: apex_news
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: visible
+  provider: system
+visibility: {  }
