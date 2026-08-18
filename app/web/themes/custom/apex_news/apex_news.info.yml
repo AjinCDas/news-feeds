@@ -1,0 +1,22 @@
+name: Apex Chronicle
+type: theme
+description: 'A modern, ultra-professional news and media subtheme with responsive banner slider, category grid tiles, and rich typography.'
+package: Custom
+core_version_requirement: ^10 || ^11
+base theme: olivero
+
+libraries:
+  - apex_news/global-styling
+  - apex_news/slider
+
+libraries-override:
+  olivero/wide-content: false
+  olivero/layout-content-medium: false
+
+regions:
+  header: Header
+  primary_menu: Primary menu
+  highlighted: Highlighted
+  content: Content
+  sidebar: Sidebar
+  footer: Footer

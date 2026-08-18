@@ -1,0 +1,13 @@
+global-styling:
+  version: 1.0.0
+  css:
+    theme:
+      https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap: { external: true }
+      css/style.css: {}
+
+slider:
+  version: 1.0.0
+  js:
+    js/slider.js: {}
+  dependencies:
+    - core/drupal

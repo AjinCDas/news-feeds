@@ -1,0 +1,236 @@
+<?php
+
+/**
+ * @file
+ * Functions to support rendering in the Apex Chronicle theme.
+ */
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Helper to safely format excerpts.
+ */
+function _apex_news_excerpt($text, $word_limit = 20) {
+  $clean_text = strip_tags($text);
+  $words = explode(' ', $clean_text);
+  if (count($words) > $word_limit) {
+    return implode(' ', array_slice($words, 0, $word_limit)) . '...';
+  }
+  return $clean_text;
+}
+
+/**
+ * Helper to dynamically extract image URL from node fields or body HTML.
+ */
+function _apex_news_get_node_image_url($node) {
+  // 1. Try field_image
+  if ($node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+    $file = $node->get('field_image')->entity;
+    if ($file) {
+      return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+    }
+  }
+
+  // 2. Try field_banner_image
+  if ($node->hasField('field_banner_image') && !$node->get('field_banner_image')->isEmpty()) {
+    $file = $node->get('field_banner_image')->entity;
+    if ($file) {
+      return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+    }
+  }
+
+  // 3. Extract first <img> src from body HTML
+  if ($node->hasField('body') && !$node->get('body')->isEmpty()) {
+    $body_html = $node->get('body')->value;
+    if (preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $body_html, $matches)) {
+      return $matches[1];
+    }
+  }
+
+  // 4. Default fallback placeholder
+  return '/core/misc/druplicon.png';
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function apex_news_preprocess_page(&$variables) {
+  $is_front = \Drupal::service('path.matcher')->isFrontPage();
+  $variables['is_front'] = $is_front;
+  
+  if ($is_front) {
+    // 1. Fetch latest 3 news items for Hero Banner Slider
+    $query = \Drupal::entityQuery('node')
+      ->accessCheck(TRUE)
+      ->condition('type', 'news')
+      ->condition('status', 1)
+      ->sort('field_news_date', 'DESC')
+      ->range(0, 3);
+    $nids = $query->execute();
+    
+    $hero_slides = [];
+    if (!empty($nids)) {
+      $nodes = Node::loadMultiple($nids);
+      foreach ($nodes as $node) {
+        $img_url = _apex_news_get_node_image_url($node);
+        
+        $category_name = 'General';
+        if (!$node->get('field_category')->isEmpty() && $node->get('field_category')->entity) {
+          $category_name = $node->get('field_category')->entity->getName();
+        }
+        
+        $date_str = date('M d, Y');
+        if (!$node->get('field_news_date')->isEmpty()) {
+          $date_raw = $node->get('field_news_date')->value;
+          $date_str = date('M d, Y', strtotime($date_raw));
+        }
+        
+        $hero_slides[] = [
+          'nid' => $node->id(),
+          'title' => $node->getTitle(),
+          'url' => $node->toUrl()->toString(),
+          'image' => $img_url,
+          'category' => $category_name,
+          'category_class' => strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $category_name)),
+          'date' => $date_str,
+          'excerpt' => _apex_news_excerpt($node->get('body')->value ?? '', 22),
+        ];
+      }
+    }
+    $variables['hero_slides'] = $hero_slides;
+    
+    // 2. Fetch news items grouped by Category taxonomy terms
+    $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
+      'vid' => 'category',
+    ]);
+    
+    $category_blocks = [];
+    foreach ($terms as $term) {
+      $cat_nids = \Drupal::entityQuery('node')
+        ->accessCheck(TRUE)
+        ->condition('type', 'news')
+        ->condition('status', 1)
+        ->condition('field_category', $term->id())
+        ->sort('field_news_date', 'DESC')
+        ->range(0, 6)
+        ->execute();
+        
+      if (!empty($cat_nids)) {
+        $cat_nodes = Node::loadMultiple($cat_nids);
+        $tiles = [];
+        foreach ($cat_nodes as $cat_node) {
+          $img_url = _apex_news_get_node_image_url($cat_node);
+          
+          $date_str = date('M d, Y');
+          if (!$cat_node->get('field_news_date')->isEmpty()) {
+            $date_raw = $cat_node->get('field_news_date')->value;
+            $date_str = date('M d, Y', strtotime($date_raw));
+          }
+          
+          $tiles[] = [
+            'nid' => $cat_node->id(),
+            'title' => $cat_node->getTitle(),
+            'url' => $cat_node->toUrl()->toString(),
+            'image' => $img_url,
+            'category' => $term->getName(),
+            'category_class' => strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $term->getName())),
+            'date' => $date_str,
+            'excerpt' => _apex_news_excerpt($cat_node->get('body')->value ?? '', 16),
+          ];
+        }
+        
+        $category_blocks[] = [
+          'tid' => $term->id(),
+          'name' => $term->getName(),
+          'tiles' => $tiles,
+        ];
+      }
+    }
+    $variables['category_blocks'] = $category_blocks;
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function apex_news_preprocess_node(&$variables) {
+  $node = $variables['node'];
+  
+  if ($node->getType() === 'news') {
+    // Body / Description text
+    if (!$node->get('body')->isEmpty()) {
+      $variables['article_body'] = $node->get('body')->value;
+    }
+    
+    // Category Name
+    if (!$node->get('field_category')->isEmpty() && $node->get('field_category')->entity) {
+      $variables['category_name'] = $node->get('field_category')->entity->getName();
+    } else {
+      $variables['category_name'] = 'General';
+    }
+    
+    // Publication Date
+    if (!$node->get('field_news_date')->isEmpty()) {
+      $date_raw = $node->get('field_news_date')->value;
+      $variables['news_date'] = date('F d, Y', strtotime($date_raw));
+    } else {
+      $variables['news_date'] = date('F d, Y', $node->getCreatedTime());
+    }
+    
+    // Hero Image URL dynamically resolved
+    $variables['hero_image_url'] = _apex_news_get_node_image_url($node);
+  }
+  
+  if ($node->getType() === 'page') {
+    // Page Description
+    if ($node->hasField('field_description') && !$node->get('field_description')->isEmpty()) {
+      $variables['page_description'] = $node->get('field_description')->value;
+    }
+    
+    // Page Banner Image
+    if ($node->hasField('field_banner_image') && !$node->get('field_banner_image')->isEmpty() && $node->get('field_banner_image')->entity) {
+      $file = $node->get('field_banner_image')->entity;
+      $variables['banner_image_url'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+    }
+  }
+
+  // Remove wide-content and layout grid classes from node attributes
+  if (isset($variables['attributes']['class'])) {
+    if (is_array($variables['attributes']['class'])) {
+      $variables['attributes']['class'] = array_diff($variables['attributes']['class'], ['wide-content', 'content-wide', 'wide', 'grid-full', 'layout--pass--content-medium', 'layout--pass--content-narrow', 'layout--pass--content-wide']);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_region().
+ */
+function apex_news_preprocess_region(&$variables) {
+  if (isset($variables['attributes']['class'])) {
+    if (is_array($variables['attributes']['class'])) {
+      $variables['attributes']['class'] = array_diff($variables['attributes']['class'], ['wide-content', 'content-wide', 'wide', 'grid-full', 'layout--pass--content-medium', 'layout--pass--content-narrow', 'layout--pass--content-wide']);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function apex_news_preprocess_html(&$variables) {
+  if (isset($variables['attributes']['class'])) {
+    if (is_array($variables['attributes']['class'])) {
+      $variables['attributes']['class'] = array_diff($variables['attributes']['class'], ['wide-content', 'content-wide', 'wide', 'grid-full']);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function apex_news_preprocess_field(&$variables) {
+  if (isset($variables['attributes']['class'])) {
+    if (is_array($variables['attributes']['class'])) {
+      $variables['attributes']['class'] = array_diff($variables['attributes']['class'], ['wide-content', 'content-wide', 'wide', 'grid-full', 'layout--pass--content-medium', 'layout--pass--content-narrow', 'layout--pass--content-wide']);
+    }
+  }
+}

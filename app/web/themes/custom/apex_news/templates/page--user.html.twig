@@ -1,0 +1,47 @@
+{#
+/**
+ * @file
+ * Apex Chronicle - Custom User & Account Dashboard Page Template
+ */
+#}
+<div class="apex-site-wrapper">
+  <!-- Header -->
+  <header class="apex-header">
+    <div class="apex-container apex-main-header">
+      <a href="{{ path('<front>') }}" class="apex-brand">
+        <svg class="apex-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" rx="24" fill="url(#brand_user)"/>
+          <path d="M30 72L50 28L70 72H56L50 56L44 72H30Z" fill="white"/>
+          <circle cx="50" cy="44" r="5" fill="#06B6D4"/>
+          <defs><linearGradient id="brand_user" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+        </svg>
+        <div class="apex-brand-text">
+          <div class="apex-site-name">APEX <span>CHRONICLE</span></div>
+          <div class="apex-tagline">Newsroom Portal</div>
+        </div>
+      </a>
+      <div>
+        <a href="{{ path('<front>') }}" class="apex-view-all">← Back to Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- User Account Box Container -->
+  <div class="apex-system-page">
+    <div class="apex-user-card">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <h2 style="margin: 0;">Apex Newsroom Access</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Sign in to your editorial account</p>
+      </div>
+
+      {{ page.content }}
+    </div>
+  </div>
+
+  <footer class="apex-footer">
+    <div class="apex-container apex-footer-bottom">
+      <div>© 2026 Apex Chronicle. Portfolio Showcase Edition.</div>
+    </div>
+  </footer>
+</div>

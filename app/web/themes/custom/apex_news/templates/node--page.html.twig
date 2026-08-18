@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Apex Chronicle - Basic Page Details Template (About, Contact, Career)
+ */
+#}
+<article{{ attributes.addClass('node', 'node--type-page', 'apex-page-wrapper') }}>
+  <!-- Page Banner Hero Section -->
+  <div class="apex-page-hero" style="{% if banner_image_url %}background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 27, 75, 0.88) 100%), url('{{ banner_image_url }}'); background-size: cover; background-position: center;{% endif %}">
+    <div class="apex-container">
+      <h1 class="apex-page-title">{{ label }}</h1>
+      {% if page_description %}
+        <p class="apex-page-subtitle">{{ page_description }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Main Body Content -->
+  <div class="apex-page-content">
+    {{ content.body }}
+  </div>
+</article>

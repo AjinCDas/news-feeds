@@ -1,0 +1,291 @@
+{#
+/**
+ * @file
+ * Apex Chronicle - Homepage Template
+ */
+#}
+<div
+	class="apex-site-wrapper">
+	<!-- Top Ticker Bar -->
+	<div class="apex-topbar">
+		<div class="apex-container apex-topbar-inner">
+			<div class="apex-ticker">
+				<span class="apex-ticker-label">Breaking</span>
+				<span class="apex-ticker-text">Apex Chronicle [DEMO] Portfolio Project Showcase – Drupal 11 Custom Architecture...</span>
+			</div>
+			<div class="apex-topbar-date">
+				<span>Tuesday, August 18, 2026</span>
+			</div>
+		</div>
+	</div>
+
+	<!-- Main Header -->
+	<header class="apex-header">
+		<div class="apex-container apex-main-header">
+			<a href="{{ path('<front>') }}" class="apex-brand" aria-label="Apex Chronicle Homepage">
+				<svg class="apex-logo-svg" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<rect width="100" height="100" rx="24" fill="url(#brand_grad_front)"/>
+					<path d="M30 72L50 28L70 72H56L50 56L44 72H30Z" fill="white"/>
+					<circle cx="50" cy="44" r="5" fill="#06B6D4"/>
+					<path d="M22 48C22 48 35 38 50 38C65 38 78 48 78 48" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+					<defs>
+						<linearGradient id="brand_grad_front" x1="0" y1="0" x2="100" y2="100" gradientunits="userSpaceOnUse">
+							<stop stop-color="#4F46E5"/>
+							<stop offset="1" stop-color="#0F172A"/>
+						</linearGradient>
+					</defs>
+				</svg>
+				<div class="apex-brand-text">
+					<div class="apex-site-name">APEX
+						<span>CHRONICLE</span>
+						<span class="apex-demo-badge">[DEMO WEBSITE]</span>
+					</div>
+					<div class="apex-tagline">Portfolio Showcase Demo Website</div>
+				</div>
+			</a>
+
+			<div class="apex-header-actions">
+				<div class="apex-search-btn">
+					<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+					<span>Search articles...</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Navigation Bar -->
+		<div class="apex-nav-wrapper">
+			<div class="apex-container apex-nav-inner">
+				<nav aria-label="Primary Navigation">
+					<ul class="apex-main-menu">
+						<li>
+							<a href="{{ path('<front>') }}" class="is-active">Home</a>
+						</li>
+						<li class="apex-has-dropdown">
+							<a href="#" class="apex-dropdown-toggle">Category
+								<span class="apex-arrow">▾</span>
+							</a>
+							<ul class="apex-dropdown">
+								<li>
+									<a href="/category/technology">
+										<span class="apex-dot-indicator tech"></span>
+										Technology</a>
+								</li>
+								<li>
+									<a href="/category/regional">
+										<span class="apex-dot-indicator regional"></span>
+										Regional</a>
+								</li>
+								<li>
+									<a href="/category/world">
+										<span class="apex-dot-indicator world"></span>
+										World</a>
+								</li>
+								<li>
+									<a href="/category/business">
+										<span class="apex-dot-indicator business"></span>
+										Business</a>
+								</li>
+								<li>
+									<a href="/category/sports">
+										<span class="apex-dot-indicator sports"></span>
+										Sports</a>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="/coming-soon">Coming Soon</a>
+						</li>
+						<li>
+							<a href="/career">Career</a>
+						</li>
+						<li>
+							<a href="/about-us">About Us</a>
+						</li>
+						<li>
+							<a href="/contact">Contact</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero Banner Slider Section -->
+	<section class="apex-hero-section apex-container">
+		{% if hero_slides is not empty %}
+			<div class="apex-hero-slider">
+				{% for slide in hero_slides %}
+					<div class="apex-slide {{ loop.first ? 'active' : '' }}" style="background-image: url('{{ slide.image }}');">
+						<div class="apex-slide-overlay">
+							<div class="apex-slide-content">
+								<span class="apex-badge {{ slide.category_class }}">{{ slide.category }}</span>
+								<h1 class="apex-slide-title">
+									<a href="{{ slide.url }}">{{ slide.title }}</a>
+								</h1>
+								<div class="apex-slide-meta">
+									<span>
+										<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+										{{ slide.date }}
+									</span>
+									<span>•</span>
+									<span>5 Min Read</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+
+				<!-- Slider Controls -->
+				<div class="apex-slider-controls">
+					<button class="apex-slider-arrow apex-slider-prev" aria-label="Previous Slide">‹</button>
+					<div class="apex-slider-dots"></div>
+					<button class="apex-slider-arrow apex-slider-next" aria-label="Next Slide">›</button>
+				</div>
+			</div>
+		{% endif %}
+	</section>
+
+	<!-- Main Homepage News Tiles Content -->
+	<main role="main" class="apex-container apex-main-content">
+		{% if category_blocks is not empty %}
+			{% for block in category_blocks %}
+				<section class="apex-section">
+					<div class="apex-section-header">
+						<h2 class="apex-section-title">
+							<span style="color: var(--primary);">#</span>
+							{{ block.name }}
+						</h2>
+						<a href="/category/{{ block.name|lower }}" class="apex-view-all">
+							View All
+							{{ block.name }}
+							<span>→</span>
+						</a>
+					</div>
+
+					<div class="apex-grid">
+						{% for tile in block.tiles %}
+							<article class="apex-news-card">
+								<div class="apex-card-media">
+									<a href="{{ tile.url }}">
+										<img src="{{ tile.image }}" alt="{{ tile.title }}" loading="lazy">
+									</a>
+									<span class="apex-badge apex-card-badge {{ tile.category_class }}">{{ tile.category }}</span>
+								</div>
+								<div class="apex-card-body">
+									<div class="apex-card-date">
+										<svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+										{{ tile.date }}
+									</div>
+									<h3 class="apex-card-title">
+										<a href="{{ tile.url }}">{{ tile.title }}</a>
+									</h3>
+									<p class="apex-card-excerpt">{{ tile.excerpt }}</p>
+									<div class="apex-card-footer">
+										<span style="color: var(--text-light);">Apex Newsroom</span>
+										<a href="{{ tile.url }}" class="apex-read-more">Read Story
+											<span>→</span>
+										</a>
+									</div>
+								</div>
+							</article>
+						{% endfor %}
+					</div>
+				</section>
+			{% endfor %}
+		{% else %}
+			<div style="text-align: center; padding: 4rem 0;">
+				<h2>Welcome to Apex Chronicle [DEMO]</h2>
+				<p>News content is being updated. Run the setup script to populate sample news nodes!</p>
+			</div>
+		{% endif %}
+	</main>
+
+	<!-- Footer -->
+	<footer class="apex-footer">
+		<div class="apex-container">
+			<div class="apex-footer-grid">
+				<div class="apex-footer-col">
+					<div class="apex-brand" style="margin-bottom: 1.25rem;">
+						<svg class="apex-logo-svg" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<rect width="100" height="100" rx="24" fill="url(#brand_grad_footer_front)"/>
+							<path d="M30 72L50 28L70 72H56L50 56L44 72H30Z" fill="white"/>
+							<circle cx="50" cy="44" r="5" fill="#06B6D4"/>
+							<defs>
+								<linearGradient id="brand_grad_footer_front" x1="0" y1="0" x2="100" y2="100" gradientunits="userSpaceOnUse">
+									<stop stop-color="#4F46E5"/>
+									<stop offset="1" stop-color="#06B6D4"/>
+								</linearGradient>
+							</defs>
+						</svg>
+						<div class="apex-brand-text">
+							<div class="apex-site-name" style="color: white;">APEX
+								<span style="color: var(--secondary);">CHRONICLE</span>
+								<span class="apex-demo-badge">[DEMO]</span>
+							</div>
+							<div class="apex-tagline" style="color: #94a3b8;">Portfolio Showcase Demo Website</div>
+						</div>
+					</div>
+					<p style="font-size: 0.9rem; line-height: 1.6; color: #cbd5e1;">
+						Apex Chronicle is a portfolio demonstration website built to showcase Drupal 11 architecture, custom Twig templating, taxonomy filtering, and modern responsive design capabilities.
+					</p>
+				</div>
+
+				<div class="apex-footer-col">
+					<h4>Navigation</h4>
+					<ul class="apex-footer-links">
+						<li>
+							<a href="{{ path('<front>') }}">Home</a>
+						</li>
+						<li>
+							<a href="/coming-soon">Coming Soon</a>
+						</li>
+						<li>
+							<a href="/career">Career</a>
+						</li>
+						<li>
+							<a href="/about-us">About Us</a>
+						</li>
+						<li>
+							<a href="/contact">Contact</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="apex-footer-col">
+					<h4>Top Categories</h4>
+					<ul class="apex-footer-links">
+						<li>
+							<a href="/category/technology">AI & Computing</a>
+						</li>
+						<li>
+							<a href="/category/regional">Regional Updates</a>
+						</li>
+						<li>
+							<a href="/category/world">World News</a>
+						</li>
+						<li>
+							<a href="/category/business">Business & Markets</a>
+						</li>
+						<li>
+							<a href="/category/sports">Sports & Esports</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="apex-footer-col">
+					<h4>Newsletter</h4>
+					<p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Subscribe to get daily curated top headlines directly in your inbox.</p>
+					<form onsubmit="event.preventDefault(); alert('Subscribed successfully to Apex Chronicle newsletter!');" style="display: flex; gap: 0.5rem;">
+						<input type="email" placeholder="Your email..." required style="padding: 0.6rem 0.85rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 0.85rem; width: 100%;">
+						<button type="submit" class="apex-btn" style="padding: 0.6rem 1rem; font-size: 0.85rem;">Join</button>
+					</form>
+				</div>
+			</div>
+
+			<div class="apex-footer-bottom">
+				<div>© 2026 Apex Chronicle [DEMO]. Portfolio Showcase Project.</div>
+				<div class="apex-portfolio-tag">Developed as a Portfolio Showcase Project</div>
+			</div>
+		</div>
+	</footer>
+</div>

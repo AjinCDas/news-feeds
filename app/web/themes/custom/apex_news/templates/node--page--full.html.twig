@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Apex Chronicle - Basic Page Details Template (About, Contact, Career)
+ */
+#}
+{%
+  set classes = [
+    'node',
+    'node--type-' ~ node.bundle|clean_class,
+    'node--view-mode-' ~ view_mode|clean_class,
+    'apex-page-wrapper',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  <div class="apex-page-content">
+    {{ content.body }}
+  </div>
+</article>
